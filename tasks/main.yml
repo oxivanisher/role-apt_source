@@ -211,6 +211,28 @@
     - ansible_facts.architecture|lower == "x86_64"
   become: true
 
+# linuxmint zena
+- name: Configuring /etc/apt/sources.list.d/official-package-repositories.list for Linux Mint zena on x86_64
+  ansible.builtin.set_fact:
+    apt_source_sources_filename: mint-zena.jinja2
+    apt_source_sources_dest: /etc/apt/sources.list.d/official-package-repositories.list
+  when:
+    - ansible_facts.distribution|lower == "linux mint"
+    - ansible_facts.distribution_release|lower == "zena"
+    - ansible_facts.architecture|lower == "x86_64"
+  become: true
+
+# linuxmint adrien
+- name: Configuring /etc/apt/sources.list.d/official-package-repositories.list for Linux Mint adrien on x86_64
+  ansible.builtin.set_fact:
+    apt_source_sources_filename: mint-adrien.jinja2
+    apt_source_sources_dest: /etc/apt/sources.list.d/official-package-repositories.list
+  when:
+    - ansible_facts.distribution|lower == "linux mint"
+    - ansible_facts.distribution_release|lower == "adrien"
+    - ansible_facts.architecture|lower == "x86_64"
+  become: true
+
 # writing the apt sources files from variable above
 - name: "Writing /etc/apt/sources.list or /etc/apt/sources.list.d/debian.sources from {{ apt_source_sources_filename | default('src file') }}"
   ansible.builtin.template:
