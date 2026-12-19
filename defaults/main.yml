@@ -2,3 +2,5 @@
 apt_source_debian_source_mirror: "https://mirror.init7.net/debian"
 apt_source_ubuntu_source_mirror: "https://mirror.init7.net/ubuntu"
 apt_source_linuxmint_source_mirror: "https://mirror.init7.net/linuxmint"
+# Set to false to leave the Linux Mint repository configuration (Software Sources) untouched
+apt_source_manage_linuxmint: true

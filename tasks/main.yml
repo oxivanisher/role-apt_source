@@ -196,6 +196,7 @@
     apt_source_sources_dest: /etc/apt/sources.list.d/official-package-repositories.list
   when:
     - ansible_facts.distribution|lower == "linux mint"
+    - apt_source_manage_linuxmint | bool
     - ansible_facts.distribution_release|lower == "xia"
     - ansible_facts.architecture|lower == "x86_64"
   become: true
@@ -207,6 +208,7 @@
     apt_source_sources_dest: /etc/apt/sources.list.d/official-package-repositories.list
   when:
     - ansible_facts.distribution|lower == "linux mint"
+    - apt_source_manage_linuxmint | bool
     - ansible_facts.distribution_release|lower == "zara"
     - ansible_facts.architecture|lower == "x86_64"
   become: true
@@ -218,17 +220,31 @@
     apt_source_sources_dest: /etc/apt/sources.list.d/official-package-repositories.list
   when:
     - ansible_facts.distribution|lower == "linux mint"
+    - apt_source_manage_linuxmint | bool
     - ansible_facts.distribution_release|lower == "zena"
     - ansible_facts.architecture|lower == "x86_64"
   become: true
 
-# linuxmint adrien
-- name: Configuring /etc/apt/sources.list.d/official-package-repositories.list for Linux Mint adrien on x86_64
+# linuxmint adrien (Mint 27+ uses deb822 .sources instead of .list)
+- name: Configuring /etc/apt/sources.list.d/official-package-repositories.sources for Linux Mint adrien on x86_64
   ansible.builtin.set_fact:
     apt_source_sources_filename: mint-adrien.jinja2
-    apt_source_sources_dest: /etc/apt/sources.list.d/official-package-repositories.list
+    apt_source_sources_dest: /etc/apt/sources.list.d/official-package-repositories.sources
   when:
     - ansible_facts.distribution|lower == "linux mint"
+    - apt_source_manage_linuxmint | bool
+    - ansible_facts.distribution_release|lower == "adrien"
+    - ansible_facts.architecture|lower == "x86_64"
+  become: true
+
+- name: Removing legacy /etc/apt/sources.list.d/official-package-repositories.list on Linux Mint adrien
+  ansible.builtin.file:
+    path: /etc/apt/sources.list.d/official-package-repositories.list
+    state: absent
+  notify: Updating sources
+  when:
+    - ansible_facts.distribution|lower == "linux mint"
+    - apt_source_manage_linuxmint | bool
     - ansible_facts.distribution_release|lower == "adrien"
     - ansible_facts.architecture|lower == "x86_64"
   become: true

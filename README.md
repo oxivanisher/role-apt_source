@@ -12,6 +12,7 @@ Role Variables
 | apt_source_debian_source_mirror    | The mirror URL for Debian to be used     | `http://mirror.init7.net/debian`     |
 | apt_source_ubuntu_source_mirror    | The mirror URL for Ubuntu to be used     | `http://mirror.init7.net/ubuntu`     |
 | apt_source_linuxmint_source_mirror | The mirror URL for Linux Mint to be used | `https://mirror.init7.net/linuxmint` |
+| apt_source_manage_linuxmint        | Manage the Linux Mint repository file (`official-package-repositories`). Set to `false` to keep changes made via Software Sources | `true` |
 
 Dependencies
 ------------
